@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hujjat Tarjimoni | Qoraqalpoq · Qozoq · O'zbek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --ink-mid: #3a3a5c;
+    --ink-soft: #7a7a9a;
+    --paper: #fafaf7;
+    --paper-warm: #f5f4ef;
+    --accent: #c9572a;
+    --accent-light: #f0e8e3;
+    --accent-dark: #9c3e1c;
+    --gold: #c9a227;
+    --gold-light: #f5edce;
+    --teal: #1e7a6e;
+    --teal-light: #ddf0ed;
+    --border: #e0dfd8;
+    --radius: 12px;
+    --shadow: 0 2px 24px rgba(26,26,46,0.08);
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 60px;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .logo-dot { color: var(--accent); }
+
+  .nav-langs {
+    margin-left: auto;
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .nav-lang {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .nav-lang.active, .nav-lang:hover {
+    color: #fff;
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--ink) 0%, #2a2a4e 100%);
+    color: #fff;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  .hero-content { position: relative; max-width: 680px; margin: 0 auto; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .lang-badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .lang-badge {
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .badge-kaa { background: rgba(201,87,42,0.25); color: #f0a880; border: 1px solid rgba(201,87,42,0.4); }
+  .badge-kk { background: rgba(201,162,39,0.2); color: #e8c97a; border: 1px solid rgba(201,162,39,0.35); }
+  .badge-uz { background: rgba(30,122,110,0.2); color: #6dcbbe; border: 1px solid rgba(30,122,110,0.35); }
+
+  /* MAIN */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  /* TRANSLATOR CARD */
+  .translator-card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* STEP HEADER */
+  .step-header {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--paper-warm);
+    border-right: 1px solid var(--border);
+  }
+  .step:last-child { border-right: none; }
+  .step.active { background: #fff; color: var(--ink); }
+
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    color: #fff;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step.active .step-num { background: var(--accent); }
+
+  /* LANG SELECT SECTION */
+  .section { padding: 1.5rem; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.75rem;
+  }
+
+  .lang-selector {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .lang-select-wrap { position: relative; }
+
+  .lang-select-wrap select {
+    width: 100%;
+    padding: 0.625rem 2rem 0.625rem 0.875rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--paper-warm);
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .lang-select-wrap select:focus { outline: none; border-color: var(--accent); }
+  .lang-select-wrap select:hover { border-color: var(--ink-soft); }
+
+  .lang-select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-soft);
+    pointer-events: none;
+    font-size: 0.75rem;
+  }
+
+  .swap-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--paper-warm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--ink-mid);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .swap-btn:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+
+  /* UPLOAD AREA */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: var(--paper-warm);
+    position: relative;
+  }
+
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .upload-icon { font-size: 2.5rem; margin-bottom: 0.75rem; line-height: 1; }
+
+  .upload-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .upload-sub {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .format-tags {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .format-tag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .tag-docx { background: #dbeafe; color: #1d4ed8; }
+  .tag-pdf { background: #fee2e2; color: #b91c1c; }
+
+  /* FILE SELECTED STATE */
+  .file-selected {
+    border-style: solid;
+    border-color: var(--teal);
+    background: var(--teal-light);
+    padding: 1rem 1.5rem;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .file-icon { font-size: 1.75rem; flex-shrink: 0; }
+  .file-info { flex: 1; min-width: 0; }
+  .file-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .file-meta { font-size: 0.75rem; color: var(--ink-soft); }
+
+  .file-remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+  .file-remove:hover { color: #b91c1c; }
+
+  /* OPTIONS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .option-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.75rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--paper-warm);
+  }
+
+  .option-check:hover { border-color: var(--accent); }
+  .option-check input[type="checkbox"] { margin-top: 0.15rem; accent-color: var(--accent); flex-shrink: 0; }
+  .option-check-label { font-size: 0.825rem; color: var(--ink); }
+  .option-check-label strong { display: block; font-weight: 500; }
+  .option-check-label span { color: var(--ink-soft); font-size: 0.75rem; }
+
+  /* TRANSLATE BUTTON */
+  .translate-btn-wrap {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .translate-btn {
+    flex: 1;
+    padding: 0.875rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .translate-btn:hover:not(:disabled) { background: var(--accent-dark); transform: translateY(-1px); }
+  .translate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .translate-btn.loading { background: var(--ink-mid); }
+
+  /* PROGRESS */
+  .progress-section { padding: 1.25rem 1.5rem; border-top: 1px solid var(--border); }
+
+  .progress-bar-wrap {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-text {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* RESULT */
+  .result-section {
+    padding: 1.5rem;
+    background: var(--teal-light);
+    border-top: 1px solid rgba(30,122,110,0.2);
+  }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .result-icon { font-size: 1.5rem; }
+
+  .result-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .result-sub { font-size: 0.78rem; color: var(--ink-soft); }
+
+  .download-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .download-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1.5px solid;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .download-btn-docx {
+    background: #fff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+  }
+  .download-btn-docx:hover { background: #dbeafe; }
+
+  .download-btn-pdf {
+    background: #fff;
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+  .download-btn-pdf:hover { background: #fee2e2; }
+
+  .download-btn-icon { font-size: 1.2rem; }
+
+  /* ERROR */
+  .error-section {
+    padding: 1.25rem 1.5rem;
+    background: #fff5f5;
+    border-top: 1px solid #fecaca;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .error-icon { font-size: 1.25rem; flex-shrink: 0; }
+  .error-text { font-size: 0.85rem; color: #b91c1c; }
+  .error-text strong { display: block; margin-bottom: 0.2rem; }
+
+  /* INFO CARDS */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .info-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+
+  .info-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .info-card h3 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.375rem; color: var(--ink); }
+  .info-card p { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.5; }
+
+  /* HOW IT WORKS */
+  .how-section {
+    margin-top: 2rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .how-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .how-step {
+    text-align: center;
+    position: relative;
+  }
+
+  .how-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -0.5rem;
+    top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .how-step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+  }
+
+  .how-step-text { font-size: 0.775rem; color: var(--ink-mid); line-height: 1.4; }
+
+  /* FOOTER */
+  .site-footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  /* API KEY WARNING */
+  .api-warning {
+    padding: 0.875rem 1rem;
+    background: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    font-size: 0.825rem;
+    color: #7c5a0a;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin-bottom: 0;
+  }
+
+  .api-key-section {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .api-key-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .api-key-input-wrap { display: flex; gap: 0.5rem; }
+
+  .api-key-input {
+    flex: 1;
+    padding: 0.5rem 0.875rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ink);
+    background: var(--paper-warm);
+    transition: border-color 0.2s;
+  }
+  .api-key-input:focus { outline: none; border-color: var(--accent); }
+
+  .api-key-save {
+    padding: 0.5rem 0.875rem;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .api-key-save:hover { background: var(--accent); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.5rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .how-steps { grid-template-columns: 1fr 1fr; }
+    .how-step:nth-child(2)::after { display: none; }
+    .options-grid { grid-template-columns: 1fr; }
+    .download-grid { grid-template-columns: 1fr; }
+    .lang-selector { grid-template-columns: 1fr auto 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <span>⚗</span>
+    TarjiDoc<span class="logo-dot">.</span>uz
+  </div>
+  <nav class="nav-langs">
+    <span class="nav-lang active">Qaraqalpaq</span>
+    <span class="nav-lang">Qazaq</span>
+    <span class="nav-lang">O'zbek</span>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Hujjat Tarjimoni</h1>
+    <p>DOCX va PDF hujjatlarni matematik formulalar, rasmlar va formatlar saqlab tarjima qiling</p>
+    <div class="lang-badges">
+      <span class="lang-badge badge-kaa">🇺🇿 Qaraqalpaq</span>
+      <span style="color:rgba(255,255,255,0.4); display:flex; align-items:center;">⇌</span>
+      <span class="lang-badge badge-kk">🇰🇿 Qazaq</span>
+      <span style="color:rgba(255,255,255,0.4); display:flex; align-items:center;">⇌</span>
+      <span class="lang-badge badge-uz">🇺🇿 O'zbek</span>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+
+  <div class="translator-card">
+
+    <!-- STEP HEADERS -->
+    <div class="step-header">
+      <div class="step active" id="step1-header">
+        <span class="step-num">1</span>
+        Til tanlash
+      </div>
+      <div class="step" id="step2-header">
+        <span class="step-num">2</span>
+        Fayl yuklash
+      </div>
+      <div class="step" id="step3-header">
+        <span class="step-num">3</span>
+        Tarjima
+      </div>
+    </div>
+
+    <!-- API KEY SECTION: Netlify backend uses one server-side GROQ_API_KEY -->
+    <div class="api-key-section" id="apiKeySection" style="display:none;">
+      <label class="api-key-label">Groq API Kaliti · <span style="color: var(--teal); font-weight:400;">⚡ GPT-OSS 20B</span></label>
+      <div class="api-warning" id="apiWarning" style="margin-bottom: 0.75rem; display:none;">
+        ⚠️ <span>API kaliti kerak. Uni <a href="https://console.groq.com" target="_blank" style="color: inherit;">console.groq.com</a> dan oling.</span>
+      </div>
+      <div class="api-key-input-wrap">
+        <input type="password" class="api-key-input" id="apiKeyInput" placeholder="gsk_..." autocomplete="off">
+        <button class="api-key-save" onclick="saveApiKey()">Saqlash</button>
+      </div>
+    </div>
+
+    <!-- STEP 1: LANG SELECT -->
+    <div class="section" id="langSection">
+      <p class="section-title">Tarjima yo'nalishi</p>
+      <div class="lang-selector">
+        <div class="lang-select-wrap">
+          <select id="srcLang" onchange="updateLangPair()">
+            <option value="kaa">🇺🇿 Qaraqalpaq tili</option>
+            <option value="uz">🇺🇿 O'zbek tili</option>
+            <option value="uz_cy">🇺🇿 O'zbek kirill tili</option>
+            <option value="kk">🇰🇿 Qazaq tili</option>
+          </select>
+        </div>
+        <button class="swap-btn" onclick="swapLangs()" title="Tillarni almashtirish">⇌</button>
+        <div class="lang-select-wrap">
+          <select id="tgtLang" onchange="updateLangPair()">
+            <option value="kk">🇰🇿 Qazaq tili</option>
+            <option value="kaa">🇺🇿 Qaraqalpaq tili</option>
+            <option value="uz">🇺🇿 O'zbek tili</option>
+            <option value="uz_cy">🇺🇿 O'zbek kirill tili</option>
+          </select>
+        </div>
+      </div>
+      <div id="langError" style="margin-top: 0.5rem; font-size: 0.78rem; color: #b91c1c; display: none;">
+        ⚠️ Bir xil tilni tanlaydigan bo'lsangiz tarjima qilish mumkin emas.
+      </div>
+    </div>
+
+    <!-- STEP 2: UPLOAD -->
+    <div class="section">
+      <p class="section-title">Hujjat yuklash</p>
+
+      <div class="upload-zone" id="uploadZone" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+        <input type="file" id="fileInput" accept=".docx,.pdf" onchange="fileSelected(event)">
+        <div class="upload-icon">📁</div>
+        <div class="upload-title">Faylni bu yerga tashlang yoki bosing</div>
+        <div class="upload-sub">Yoki faylni tanlash uchun bosing</div>
+        <div class="format-tags" style="margin-top: 0.6rem;">
+          <span class="format-tag tag-docx">.docx</span>
+          <span class="format-tag tag-pdf">.pdf</span>
+        </div>
+      </div>
+
+      <div class="upload-zone file-selected" id="fileSelectedZone" style="display: none;">
+        <div class="file-icon" id="fileIconEl">📄</div>
+        <div class="file-info">
+          <div class="file-name" id="fileNameEl">—</div>
+          <div class="file-meta" id="fileMetaEl">—</div>
+        </div>
+        <button class="file-remove" onclick="removeFile()" title="Faylni olib tashlash">✕</button>
+      </div>
+    </div>
+
+    <!-- OPTIONS -->
+    <div class="section">
+      <p class="section-title">Tarjima sozlamalari</p>
+      <div class="options-grid">
+        <label class="option-check">
+          <input type="checkbox" id="keepMath" checked>
+          <div class="option-check-label">
+            <strong>Matematik formulalar</strong>
+            <span>Formulalar o'zgarmasdan saqlanadi</span>
+          </div>
+        </label>
+        <label class="option-check">
+          <input type="checkbox" id="keepImages" checked>
+          <div class="option-check-label">
+            <strong>Rasmlar va jadvallar</strong>
+            <span>Barcha rasmlar va jadvallar saqlanadi</span>
+          </div>
+        </label>
+        <label class="option-check">
+          <input type="checkbox" id="keepFormat" checked>
+          <div class="option-check-label">
+            <strong>Formatlash</strong>
+            <span>Shrift, o'lcham va ranglar saqlanadi</span>
+          </div>
+        </label>
+        <label class="option-check">
+          <input type="checkbox" id="keepStructure" checked>
+          <div class="option-check-label">
+            <strong>Hujjat strukturasi</strong>
+            <span>Sarlavhalar, bo'limlar saqlanadi</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- TRANSLATE BUTTON -->
+    <div class="translate-btn-wrap">
+      <button class="translate-btn" id="translateBtn" onclick="startTranslation()" disabled>
+        <span id="btnIcon">⚗</span>
+        <span id="btnText">Tarjima qilish</span>
+      </button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-section" id="progressSection" style="display: none;">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+      <div class="progress-text">
+        <div class="spinner"></div>
+        <span id="progressText">Hujjat tahlil qilinmoqda…</span>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-section" id="resultSection" style="display: none;">
+      <div class="result-header">
+        <div class="result-icon">✅</div>
+        <div>
+          <div class="result-title">Tarjima muvaffaqiyatli yakunlandi!</div>
+          <div class="result-sub" id="resultSub">Hujjat tarjima qilindi va yuklab olishga tayyor</div>
+        </div>
+      </div>
+      <div class="download-grid" id="downloadGrid">
+        <!-- download buttons injected here -->
+      </div>
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-section" id="errorSection" style="display: none;">
+      <div class="error-icon">⚠️</div>
+      <div class="error-text">
+        <strong>Xato yuz berdi</strong>
+        <span id="errorText">Noma'lum xato</span>
+      </div>
+    </div>
+
+  </div><!-- .translator-card -->
+
+  <!-- INFO CARDS -->
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-icon">∑</div>
+      <h3>Matematik formulalar</h3>
+      <p>LaTeX, Word Math (OOXML) va inline formulalar tarjima qilinmay, aynan saqlanib qoladi.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🖼</div>
+      <h3>Rasmlar va grafiklar</h3>
+      <p>Barcha rasmlar, jadvallar va grafiklar o'z pozitsiyasida saqlanadi.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">📝</div>
+      <h3>Formatlash saqlanadi</h3>
+      <p>Sarlavhalar, qalin, kursiv, ranglar, chegaralar — hamma formatlash saqlanadi.</p>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <div class="how-title">Qanday ishlaydi?</div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-num">1</div>
+        <div class="how-step-text">DOCX yoki PDF faylni yuklaysiz</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">2</div>
+        <div class="how-step-text">Formulalar va rasmlar ajratib olinadi</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">3</div>
+        <div class="how-step-text">Groq · GPT-OSS 20B tarjima qiladi</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">4</div>
+        <div class="how-step-text">Yangi hujjat yuklash uchun tayyor</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <strong>TarjiDoc.uz</strong> — Qoraqalpoq · Qazaq · O'zbek hujjat tarjimoni<br>
+  Matematik formulalar va rasmlar to'liq saqlanadi · ⚡ Groq · GPT-OSS 20B bilan ishlaydi
+</footer>
+
+<script>
+const TRANSLATE_API_URL = '/.netlify/functions/translate';
+const TRANSLATION_BATCH_SIZE = 8;
+const TRANSLATION_MAX_TOKENS = 2048;
+const PDF_CHUNK_CHARS = 2500;
+const DOCX_BATCH_MAX_CHARS = 1800;
+const DOCX_SINGLE_TEXT_CHARS = 2200;
+let selectedFile = null;
+
+// Init
+window.onload = () => {
+  localStorage.removeItem('tarjidoc_api_key');
+  localStorage.removeItem('tarjidoc_api_key_v2');
+  const apiSection = document.getElementById('apiKeySection');
+  if (apiSection) apiSection.style.display = 'none';
+  updateTranslateBtn();
+};
+
+function saveApiKey() {
+  updateTranslateBtn();
+}
+
+function updateLangPair() {
+  const src = document.getElementById('srcLang').value;
+  const tgt = document.getElementById('tgtLang').value;
+  const err = document.getElementById('langError');
+  if (src === tgt) {
+    err.style.display = 'block';
+  } else {
+    err.style.display = 'none';
+  }
+  updateTranslateBtn();
+}
+
+function swapLangs() {
+  const src = document.getElementById('srcLang');
+  const tgt = document.getElementById('tgtLang');
+  const tmp = src.value;
+  src.value = tgt.value;
+  tgt.value = tmp;
+  updateLangPair();
+}
+
+function updateTranslateBtn() {
+  const src = document.getElementById('srcLang').value;
+  const tgt = document.getElementById('tgtLang').value;
+  const btn = document.getElementById('translateBtn');
+  btn.disabled = !selectedFile || src === tgt;
+  // Update steps
+  document.getElementById('step1-header').classList.toggle('active', true);
+  document.getElementById('step2-header').classList.toggle('active', !!selectedFile);
+  document.getElementById('step3-header').classList.toggle('active', !!selectedFile);
+}
+
+function dragOver(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.add('drag-over');
+}
+
+function dragLeave(e) {
+  document.getElementById('uploadZone').classList.remove('drag-over');
+}
+
+function dropFile(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) handleFile(file);
+}
+
+function fileSelected(e) {
+  const file = e.target.files[0];
+  if (file) handleFile(file);
+}
+
+function handleFile(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!['docx', 'pdf'].includes(ext)) {
+    showError('Faqat .docx yoki .pdf formatidagi fayllar qabul qilinadi.');
+    return;
+  }
+  selectedFile = file;
+  const size = (file.size / 1024 / 1024).toFixed(2);
+  document.getElementById('uploadZone').style.display = 'none';
+  document.getElementById('fileSelectedZone').style.display = 'flex';
+  document.getElementById('fileIconEl').textContent = ext === 'pdf' ? '📕' : '📘';
+  document.getElementById('fileNameEl').textContent = file.name;
+  document.getElementById('fileMetaEl').textContent = `${ext.toUpperCase()} · ${size} MB`;
+  hideResults();
+  updateTranslateBtn();
+}
+
+function removeFile() {
+  selectedFile = null;
+  document.getElementById('uploadZone').style.display = 'block';
+  document.getElementById('fileSelectedZone').style.display = 'none';
+  document.getElementById('fileInput').value = '';
+  hideResults();
+  updateTranslateBtn();
+}
+
+function hideResults() {
+  document.getElementById('progressSection').style.display = 'none';
+  document.getElementById('resultSection').style.display = 'none';
+  document.getElementById('errorSection').style.display = 'none';
+}
+
+function setProgress(pct, text) {
+  document.getElementById('progressSection').style.display = 'block';
+  if (pct !== null) document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = text;
+}
+
+function showError(msg) {
+  document.getElementById('errorSection').style.display = 'flex';
+  document.getElementById('errorText').textContent = msg;
+  document.getElementById('progressSection').style.display = 'none';
+}
+
+async function startTranslation() {
+  if (!selectedFile) return;
+
+  const src = document.getElementById('srcLang').value;
+  const tgt = document.getElementById('tgtLang').value;
+  if (src === tgt) return;
+
+  const btn = document.getElementById('translateBtn');
+  btn.disabled = true;
+  btn.classList.add('loading');
+  document.getElementById('btnText').textContent = 'Tarjima qilinmoqda…';
+  document.getElementById('btnIcon').textContent = '⏳';
+
+  hideResults();
+  document.getElementById('resultSection').style.display = 'none';
+  document.getElementById('errorSection').style.display = 'none';
+
+  try {
+    const ext = selectedFile.name.split('.').pop().toLowerCase();
+
+    setProgress(10, 'Fayl o\'qilmoqda…');
+    const fileContent = await readFileAsBase64(selectedFile);
+
+    if (ext === 'docx') {
+      await translateDocx(fileContent, src, tgt);
+    } else {
+      await translatePdfFallback(fileContent, src, tgt);
+    }
+
+  } catch(e) {
+    showError(e.message || 'Tarjima jarayonida xato yuz berdi.');
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    document.getElementById('btnText').textContent = 'Tarjima qilish';
+    document.getElementById('btnIcon').textContent = '⚗';
+    updateTranslateBtn();
+  }
+}
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function readFileAsArrayBuffer(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = reject;
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+const LANG_INFO = {
+  kaa: {
+    label: 'Qaraqalpaq',
+    promptName: 'Karakalpak (Qaraqalpaq) language',
+    instruction: "TIL VA FORMAT: Matn to'liq va istisnosiz QORAQALPOQ TILIDA (lotin alifbosida: á, ó, ǵ, í, ń, sh, ch harflari to'g'ri va izchil qo'llanilgan holda) bo'lishi shart. Qozoq tiliga xos so'z va grammatik qurilmalar — masalan және, үшін, бұл, арқылы, қажет, туралы, мәлімет, бойынша, ретінде, болып табылады — ishlatilishi qat'iyan taqiqlanadi. Manba matni kirill alifbosida bo'lsa, natija ham Qoraqalpoq kirill alifbosida bo'lsin. Imlo va akademik uslub mukammal, hech qanday xatoliksiz, professional bo'lsin."
+  },
+  kk: {
+    label: 'Qazaq',
+    promptName: 'Kazakh (Qazaq) language',
+    instruction: "TIL VA FORMAT: Matn to'liq va istisnosiz QOZOQ TILIDA bo'lishi shart. Faqat standart adabiy qozoq grammatikasi va lug'ati ishlatilsin, o'zbekcha yoki qoraqalpoqcha so'z, qo'shimcha yoki jumla tuzilishi aralashtirilmasin. Manba kirill alifbosida bo'lsa — natija Qozoq kirill alifbosida, manba lotin alifbosida bo'lsa — natija Qozoq lotin alifbosida bo'lsin. Imlo va akademik uslub mukammal, hech qanday xatoliksiz, professional bo'lsin."
+  },
+  uz: {
+    label: "O'zbek",
+    promptName: "Uzbek Latin (O'zbek lotin alifbosi)",
+    instruction: "TIL VA FORMAT: Matn to'liq va istisnosiz O'ZBEK TILIDA, faqat lotin alifbosida (o', g', sh, ch harflari to'g'ri va izchil qo'llanilgan holda) bo'lishi shart. Faqat standart adabiy o'zbek grammatikasi va lug'ati ishlatilsin, boshqa lahja yoki chet so'zlarning noto'g'ri transliteratsiyasiga yo'l qo'yilmasin. Imlo va akademik uslub mukammal, hech qanday xatoliksiz, professional bo'lsin."
+  },
+  uz_cy: {
+    label: "O'zbek kirill",
+    promptName: "Uzbek Cyrillic (O'zbek kirill alifbosi)",
+    instruction: "TIL VA FORMAT: Matn to'liq va istisnosiz O'ZBEK TILIDA, faqat KIRILL alifbosida bo'lishi shart. Lotin harflari yoki lotin-kirill aralashmasidan foydalanish qat'iyan taqiqlanadi. Faqat standart adabiy o'zbek grammatikasi va lug'ati ishlatilsin. Imlo va akademik uslub mukammal, hech qanday xatoliksiz, professional bo'lsin."
+  }
+};
+
+const LANG_NAMES = Object.fromEntries(Object.entries(LANG_INFO).map(([code, info]) => [code, info.label]));
+
+async function callClaude(prompt, maxTokens = TRANSLATION_MAX_TOKENS) {
+  const sourceLanguage = document.getElementById('srcLang')?.value || '';
+  const targetLanguage = document.getElementById('tgtLang')?.value || '';
+  const resp = await fetch(TRANSLATE_API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      prompt,
+      maxTokens,
+      sourceLanguage,
+      targetLanguage
+    })
+  });
+
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    throw new Error(err.error || `Backend API xato: ${resp.status}`);
+  }
+
+  const data = await resp.json();
+  return data.text;
+}
+
+function formatGroqRateLimitError(message) {
+  const waitMatch = message.match(/try again in\s+(.+?)(?:\s+Need more|\s*$)/i);
+  const waitText = waitMatch ? waitMatch[1].trim() : 'birozdan keyin';
+  if (/tokens per day|TPD/i.test(message)) {
+    return `Groq kunlik token limiti tugagan. ${waitText} qayta urinib ko'ring yoki boshqa Groq API kalit kiriting. Katta fayllarni tarjima qilish ko'p token sarflaydi.`;
+  }
+  return `Groq rate limit berdi. ${waitText} qayta urinib ko'ring.`;
+}
+
+async function callWithRetry(prompt, maxTok, attempt) {
+  attempt = attempt || 0;
+  try { return await callClaude(prompt, maxTok || TRANSLATION_MAX_TOKENS); }
+  catch(e) {
+    const isRL = e.message && /rate limit|rate_limit|429/i.test(e.message);
+    const isTokenLimit = e.message && /max[_ ]?tokens|maximum context|too many tokens|token limit/i.test(e.message);
+    if (isTokenLimit && (maxTok || TRANSLATION_MAX_TOKENS) > 1024) {
+      return callWithRetry(prompt, 1024, attempt);
+    }
+    if (isRL && /tokens per day|TPD/i.test(e.message || '')) {
+      throw new Error(formatGroqRateLimitError(e.message));
+    }
+    if (isRL && attempt < 4) {
+      const waits = [8, 20, 40, 65];
+      const ws = waits[attempt];
+      setProgress(null, `⏳ Rate limit: ${ws} soniya kutilmoqda... (${attempt + 1}/4)`);
+      await new Promise(r => setTimeout(r, ws * 1000));
+      return callWithRetry(prompt, maxTok, attempt + 1);
+    }
+    if (isRL) {
+      throw new Error(formatGroqRateLimitError(e.message));
+    }
+    throw e;
+  }
+}
+
+function isTranslatableText(text) {
+  const cleaned = text.replace(/&(?:amp|lt|gt|quot|apos);/g, ' ').trim();
+  return cleaned.length > 1 && !cleaned.startsWith('___') && /\p{L}/u.test(cleaned);
+}
+
+function buildNumberedTranslationPrompt(lines, src, tgt) {
+  const srcInfo = LANG_INFO[src];
+  const tgtInfo = LANG_INFO[tgt];
+  const numbered = lines.map((text, index) => `[${index}] ${text}`).join('\n');
+
+  return `Translate each numbered line from ${srcInfo.promptName} to ${tgtInfo.promptName}.
+
+TARGET LANGUAGE REQUIREMENTS:
+- ${tgtInfo.instruction}
+- If the target is Karakalpak/Qaraqalpaq, do not mix in Kazakh vocabulary or Kazakh grammar.
+- Consecutive lines may be fragments from one DOCX/PDF paragraph; use nearby lines as context.
+- Every natural-language word, phrase, and sentence must be translated completely.
+- Do not copy the source text unless it is a name, formula, code, URL, number, abbreviation, or technical symbol.
+
+FORMAT RULES:
+- Return EXACTLY ${lines.length} lines.
+- Keep the same [N] prefix for each line.
+- Return ONLY translations, with no notes.
+- Do not include any reasoning, explanation, preamble, apology, or markdown code fences — output must start directly with "[0]".
+- Preserve math notation, variables, citations, numbers, page markers, and punctuation structure where possible.
+
+Text:
+${numbered}`;
+}
+
+function parseNumberedTranslations(result) {
+  const parsed = {};
+  const lines = result.trim().split(/\r?\n/);
+  for (const line of lines) {
+    const match = line.match(/^\[(\d+)\]\s*([\s\S]*)/);
+    if (match) parsed[parseInt(match[1], 10)] = match[2].trim();
+  }
+  return parsed;
+}
+
+function createTranslationBatches(lines, maxItems, maxChars) {
+  const batches = [];
+  let batch = [];
+  let charCount = 0;
+
+  for (const line of lines) {
+    const lineLength = line.length;
+    if (batch.length && (batch.length >= maxItems || charCount + lineLength > maxChars)) {
+      batches.push(batch);
+      batch = [];
+      charCount = 0;
+    }
+    batch.push(line);
+    charCount += lineLength;
+  }
+
+  if (batch.length) batches.push(batch);
+  return batches;
+}
+
+async function translateSingleText(text, src, tgt, maxTokens) {
+  const srcInfo = LANG_INFO[src];
+  const tgtInfo = LANG_INFO[tgt];
+  const chunks = splitTextIntoChunks(text, DOCX_SINGLE_TEXT_CHARS);
+  const translatedChunks = [];
+
+  for (const chunk of chunks) {
+    const prompt = `Translate the following text from ${srcInfo.promptName} to ${tgtInfo.promptName}.
+
+TARGET LANGUAGE REQUIREMENTS:
+- ${tgtInfo.instruction}
+- If the target is Karakalpak/Qaraqalpaq, do not mix in Kazakh vocabulary or Kazakh grammar.
+- Translate all natural-language content completely.
+- Do not leave Uzbek, Karakalpak, or Kazakh sentences untranslated.
+
+PRESERVATION RULES:
+- Keep mathematical formulas, variables, URLs, codes, numbers, and punctuation structure where possible.
+- Return only the translated text, with no reasoning, explanation, preamble, or markdown code fences.
+
+Text:
+${chunk}`;
+    translatedChunks.push(await callWithRetry(prompt, maxTokens));
+  }
+
+  return translatedChunks.join(' ');
+}
+
+async function translateLines(lines, src, tgt, options) {
+  const opts = options || {};
+  const batchSize = opts.batchSize || TRANSLATION_BATCH_SIZE;
+  const maxTokens = opts.maxTokens || TRANSLATION_MAX_TOKENS;
+  const delayMs = opts.delayMs || 1200;
+  const maxBatchChars = opts.maxBatchChars || DOCX_BATCH_MAX_CHARS;
+  const translations = [];
+  const batches = createTranslationBatches(lines, batchSize, maxBatchChars);
+  let translatedCount = 0;
+
+  async function translateBatch(batch, depth) {
+    if (batch.length === 1 && batch[0].length > DOCX_SINGLE_TEXT_CHARS) {
+      return [await translateSingleText(batch[0], src, tgt, maxTokens)];
+    }
+
+    const prompt = buildNumberedTranslationPrompt(batch, src, tgt);
+    const result = await callWithRetry(prompt, maxTokens);
+    const parsed = parseNumberedTranslations(result);
+    const output = batch.map((text, index) => parsed[index] || '');
+    const missing = output
+      .map((text, index) => ({ text, index }))
+      .filter(item => !item.text);
+
+    if (missing.length === 0) return output;
+
+    if (depth < 2 && batch.length > 1) {
+      const midpoint = Math.ceil(batch.length / 2);
+      const left = await translateBatch(batch.slice(0, midpoint), depth + 1);
+      const right = await translateBatch(batch.slice(midpoint), depth + 1);
+      return left.concat(right);
+    }
+
+    for (const item of missing) {
+      const retryPrompt = buildNumberedTranslationPrompt([batch[item.index]], src, tgt);
+      const retryResult = await callWithRetry(retryPrompt, 2048);
+      const retryParsed = parseNumberedTranslations(retryResult);
+      output[item.index] = retryParsed[0] || retryResult.trim() || batch[item.index];
+    }
+    return output;
+  }
+
+  for (let i = 0; i < batches.length; i++) {
+    const batch = batches[i];
+    if (opts.onProgress) opts.onProgress(translatedCount, Math.min(translatedCount + batch.length, lines.length), lines.length);
+    const translated = await translateBatch(batch, 0);
+    translations.push(...translated);
+    translatedCount += batch.length;
+    if (i + 1 < batches.length) await new Promise(r => setTimeout(r, delayMs));
+  }
+
+  return translations;
+}
+
+async function translateDocxXmlPart(xmlContent, src, tgt, partLabel) {
+  const protectedBlocks = {};
+  let protectedCounter = 0;
+
+  const protectPattern = (xml, pattern, label) => {
+    return xml.replace(pattern, (match) => {
+      const key = `___${label}${protectedCounter++}___`;
+      protectedBlocks[key] = match;
+      return key;
+    });
+  };
+
+  xmlContent = protectPattern(xmlContent, /<m:oMathPara[\s\S]*?<\/m:oMathPara>/g, 'OMATHPARA');
+  xmlContent = protectPattern(xmlContent, /<m:oMath[\s\S]*?<\/m:oMath>/g, 'OMATH');
+  xmlContent = protectPattern(xmlContent, /<w:object[\s\S]*?<\/w:object>/g, 'OBJECT');
+
+  const textMatches = [];
+  const textRegex = /(<w:t(?:\s[^>]*)?>)([\s\S]*?)(<\/w:t>)/g;
+  let m;
+  while ((m = textRegex.exec(xmlContent)) !== null) {
+    const text = m[2];
+    if (isTranslatableText(text)) {
+      textMatches.push({
+        start: m.index,
+        end: m.index + m[0].length,
+        openTag: m[1],
+        text: text,
+        closeTag: m[3]
+      });
+    }
+  }
+
+  if (textMatches.length === 0) {
+    for (const [key, value] of Object.entries(protectedBlocks)) {
+      xmlContent = xmlContent.split(key).join(value);
+    }
+    return { xml: xmlContent, count: 0 };
+  }
+
+  const translations = await translateLines(
+    textMatches.map(seg => seg.text),
+    src,
+    tgt,
+    {
+      batchSize: TRANSLATION_BATCH_SIZE,
+      maxTokens: TRANSLATION_MAX_TOKENS,
+      onProgress: (from, to, total) => {
+        setProgress(null, `${partLabel}: ${from + 1}-${to} / ${total} matn qismi tarjima qilinmoqda...`);
+      }
+    }
+  );
+
+  let result = xmlContent;
+  for (let i = textMatches.length - 1; i >= 0; i--) {
+    const seg = textMatches[i];
+    const escapedTranslated = (translations[i] || seg.text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    result = result.substring(0, seg.start) +
+             seg.openTag + escapedTranslated + seg.closeTag +
+             result.substring(seg.end);
+  }
+
+  for (const [key, value] of Object.entries(protectedBlocks)) {
+    result = result.split(key).join(value);
+  }
+
+  return { xml: result, count: textMatches.length };
+}
+
+async function translateDocx(base64Content, src, tgt) {
+  // Decode base64 to binary
+  setProgress(20, 'DOCX fayl tahlil qilinmoqda…');
+
+  // Use JSZip to parse the docx
+  const JSZip = await loadJSZip();
+  const binary = atob(base64Content);
+  const arr = new Uint8Array(binary.length);
+  for(let i = 0; i < binary.length; i++) arr[i] = binary.charCodeAt(i);
+
+  const zip = await JSZip.loadAsync(arr);
+
+  setProgress(30, 'XML mazmuni o\'qilmoqda…');
+
+  const partFiles = zip.file(/^word\/(document|header\d+|footer\d+|footnotes|endnotes|comments)\.xml$/)
+    .sort((a, b) => {
+      if (a.name === 'word/document.xml') return -1;
+      if (b.name === 'word/document.xml') return 1;
+      return a.name.localeCompare(b.name);
+    });
+
+  if (!partFiles.some(file => file.name === 'word/document.xml')) {
+    throw new Error('DOCX fayli buzilgan: document.xml topilmadi');
+  }
+
+  setProgress(40, 'Tarjimalanuvchi matnlar ajratilmoqda…');
+
+  let totalTranslatedParts = 0;
+  let totalTextSegments = 0;
+
+  for (let i = 0; i < partFiles.length; i++) {
+    const file = partFiles[i];
+    const partLabel = file.name
+      .replace('word/', '')
+      .replace('.xml', '');
+    const pct = 45 + Math.round((i / Math.max(partFiles.length, 1)) * 40);
+    setProgress(pct, `${partLabel} qismi tarjima uchun tekshirilmoqda...`);
+
+    const originalXml = await file.async('string');
+    const translatedPart = await translateDocxXmlPart(originalXml, src, tgt, partLabel);
+    if (translatedPart.count > 0) {
+      zip.file(file.name, translatedPart.xml);
+      totalTranslatedParts++;
+      totalTextSegments += translatedPart.count;
+    }
+  }
+
+  if (totalTextSegments === 0) {
+    // No translatable text, return original
+    setProgress(90, 'Tarjimalanuvchi matn topilmadi, asl fayl qaytarilmoqda…');
+    await new Promise(r => setTimeout(r, 500));
+    const originalName = selectedFile.name.replace(/\.docx$/i, `_${tgt}.docx`);
+    downloadBlob(selectedFile, originalName);
+    showDownloadResult(originalName, 'docx', null, base64Content);
+    return;
+  }
+
+  setProgress(90, `${totalTextSegments} ta matn qismi (${totalTranslatedParts} XML qism) tarjima qilindi. DOCX paketi tuzilmoqda...`);
+
+  // Generate output
+  const outputBlob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+  const outName = selectedFile.name.replace(/\.docx$/i, `_${tgt}.docx`);
+
+  setProgress(100, 'Tayyor!');
+  await new Promise(r => setTimeout(r, 300));
+
+  // Show result
+  const blobUrl = URL.createObjectURL(outputBlob);
+  showDownloadResult(outName, 'docx', blobUrl, null);
+}
+
+function splitTextIntoChunks(text, maxChars) {
+  const limit = maxChars || PDF_CHUNK_CHARS;
+  const chunks = [];
+  const paragraphs = text.split(/\n{2,}/);
+  let current = '';
+
+  for (const paragraph of paragraphs) {
+    const block = paragraph.trim();
+    if (!block) continue;
+    const candidate = current ? `${current}\n\n${block}` : block;
+
+    if (candidate.length <= limit) {
+      current = candidate;
+      continue;
+    }
+
+    if (current) chunks.push(current);
+
+    if (block.length <= limit) {
+      current = block;
+      continue;
+    }
+
+    for (let i = 0; i < block.length; i += limit) {
+      chunks.push(block.slice(i, i + limit));
+    }
+    current = '';
+  }
+
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+async function translatePlainTextChunks(text, src, tgt) {
+  const srcInfo = LANG_INFO[src];
+  const tgtInfo = LANG_INFO[tgt];
+  const chunks = splitTextIntoChunks(text, PDF_CHUNK_CHARS);
+  const translatedChunks = [];
+
+  for (let i = 0; i < chunks.length; i++) {
+    setProgress(70 + Math.round((i / Math.max(chunks.length, 1)) * 18), `PDF matni tarjima qilinmoqda: ${i + 1} / ${chunks.length}`);
+    const prompt = `Translate the following text from ${srcInfo.promptName} to ${tgtInfo.promptName}.
+
+TARGET LANGUAGE REQUIREMENTS:
+- ${tgtInfo.instruction}
+- If the target is Karakalpak/Qaraqalpaq, do not mix in Kazakh vocabulary or Kazakh grammar.
+- Translate all natural-language content completely.
+- Do not leave Uzbek, Karakalpak, or Kazakh sentences untranslated.
+
+PRESERVATION RULES:
+- Keep mathematical formulas, variables, URLs, codes, numbers, and page markers exactly as they are.
+- Preserve paragraph breaks as much as possible.
+- Return only the translated text.
+
+Text:
+${chunks[i]}`;
+
+    translatedChunks.push(await callWithRetry(prompt, TRANSLATION_MAX_TOKENS));
+    if (i + 1 < chunks.length) await new Promise(r => setTimeout(r, 1200));
+  }
+
+  return translatedChunks.join('\n\n');
+}
+
+async function translatePdfFallback(base64Content, src, tgt) {
+  // For PDF: extract text and create translated text version
+  setProgress(20, 'PDF tahlil qilinmoqda…');
+  
+  const tgtName = LANG_NAMES[tgt];
+
+  // PDF layout is not rewritten in-browser; extracted text is translated as a .txt file.
+  setProgress(40, 'PDF mazmuni o\'qilmoqda…');
+
+  // For PDF in browser, we'll extract text using PDF.js
+  setProgress(50, 'PDF.js yuklanmoqda…');
+  
+  try {
+    const pdfjsLib = await loadPDFJS();
+    
+    const binary = atob(base64Content);
+    const arr = new Uint8Array(binary.length);
+    for(let i = 0; i < binary.length; i++) arr[i] = binary.charCodeAt(i);
+    
+    setProgress(60, 'PDF sahifalari o\'qilmoqda…');
+    
+    const pdf = await pdfjsLib.getDocument({ data: arr }).promise;
+    let fullText = '';
+    const pageTexts = [];
+    
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const page = await pdf.getPage(pageNum);
+      const textContent = await page.getTextContent();
+      const pageText = textContent.items.map(item => item.str).join(' ');
+      pageTexts.push(pageText);
+      fullText += `\n\n--- Sahifa ${pageNum} ---\n\n${pageText}`;
+    }
+
+    if (!fullText.trim()) {
+      throw new Error('PDF ichidan tarjima qilinadigan matn topilmadi. Skan qilingan PDF bo\'lsa, avval OCR qiling.');
+    }
+    
+    const translatedText = await translatePlainTextChunks(fullText, src, tgt);
+    
+    setProgress(90, 'Natija tayyorlanmoqda…');
+    
+    // Create downloadable text file
+    const blob = new Blob([translatedText], { type: 'text/plain;charset=utf-8' });
+    const blobUrl = URL.createObjectURL(blob);
+    const outName = selectedFile.name.replace(/\.pdf$/i, `_${tgt}_tarjima.txt`);
+    
+    setProgress(100, 'Tayyor!');
+    await new Promise(r => setTimeout(r, 300));
+    
+    showDownloadResult(outName, 'txt', blobUrl, null, true);
+    
+  } catch(e) {
+    throw new Error(e.message || 'PDF tarjimasida xato yuz berdi. Iltimos DOCX formatida ham sinab ko\'ring.');
+  }
+}
+
+function showDownloadResult(filename, type, blobUrl, base64, isPdfFallback) {
+  document.getElementById('progressSection').style.display = 'none';
+  document.getElementById('resultSection').style.display = 'block';
+  
+  const tgt = document.getElementById('tgtLang').value;
+  const tgtName = LANG_NAMES[tgt];
+  
+  if (isPdfFallback) {
+    document.getElementById('resultSub').textContent = 
+      `PDF matni ${tgtName} tiliga tarjima qilindi (matn fayl sifatida)`;
+  } else {
+    document.getElementById('resultSub').textContent = 
+      `Hujjat ${tgtName} tiliga tarjima qilindi va yuklab olishga tayyor`;
+  }
+  
+  const grid = document.getElementById('downloadGrid');
+  grid.innerHTML = '';
+  
+  if (blobUrl) {
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = filename;
+    a.className = `download-btn download-btn-${type === 'docx' ? 'docx' : 'pdf'}`;
+    a.innerHTML = `<span class="download-btn-icon">${type === 'docx' ? '📘' : '📄'}</span>
+      <div>
+        <strong style="display:block; font-size:0.8rem;">${filename}</strong>
+        <span style="font-size:0.72rem; opacity:0.7;">${type.toUpperCase()} yuklab olish</span>
+      </div>`;
+    grid.appendChild(a);
+  }
+  
+  // Add new translation button
+  const btn = document.createElement('button');
+  btn.className = 'download-btn download-btn-docx';
+  btn.style.borderColor = '#059669';
+  btn.style.color = '#059669';
+  btn.onclick = () => { removeFile(); hideResults(); };
+  btn.innerHTML = `<span class="download-btn-icon">⚗</span>
+    <div>
+      <strong style="display:block; font-size:0.8rem;">Yangi tarjima</strong>
+      <span style="font-size:0.72rem; opacity:0.7;">Boshqa fayl yuklash</span>
+    </div>`;
+  grid.appendChild(btn);
+}
+
+async function loadJSZip() {
+  return new Promise((resolve, reject) => {
+    if (window.JSZip) { resolve(window.JSZip); return; }
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    script.onload = () => resolve(window.JSZip);
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+async function loadPDFJS() {
+  return new Promise((resolve, reject) => {
+    if (window.pdfjsLib) { resolve(window.pdfjsLib); return; }
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    script.onload = () => {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      resolve(window.pdfjsLib);
+    };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+</script>
+</body>
+</html>

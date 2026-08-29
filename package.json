@@ -1,0 +1,12 @@
+{
+  "name": "tarjidoc-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo \"Static site ready\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
